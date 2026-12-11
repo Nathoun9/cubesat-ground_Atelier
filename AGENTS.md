@@ -30,4 +30,4 @@ Toute nouvelle fonctionnalité, évolution de format ou correction de bug suit l
 - Ne pas introduire de transpilation, bundler ou dépendance runtime dans `src/` sans adapter `package.json` et `.github/workflows/ci-cd.yml` (le job `deploy-pages` publie `src/` directement).
 - Toujours utiliser des imports ES Modules relatifs avec extension explicite (ex. `./telemetry.js`).
 - Ne jamais modifier ou assouplir une assertion de test pour faire passer un test en échec : corriger l'implémentation ou discuter la spécification.
-- Consulter les skills du workspace dans `.agents/skills/` selon la tâche (`atdd-feature-workflow`, `playwright-e2e-testing`, `node-unit-testing`, `ci-cd-github-pages`).
+- Consulter les skills du workspace dans `.agents/skills/` selon la tâche (`atdd-feature-workflow`, `playwright-e2e-testing`, `node-unit-testing`, `ci-cd-github-pages`, `self-hosted-coverage-badge`).
