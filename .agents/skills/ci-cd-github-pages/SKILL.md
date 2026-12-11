@@ -15,12 +15,15 @@ Ce skill décrit le fonctionnement de `.github/workflows/ci-cd.yml` et les véri
 1. **Déclencheurs** : `push` et `pull_request` sur `main`, plus `workflow_dispatch`.
 2. **Job `test-and-verify`** (`ubuntu-latest`, Node `24`) :
    - `npm ci`
-   - `npm run test:unit`
+   - `npm run test:coverage` (génère `coverage/lcov.info`)
+   - `node .github/scripts/generate-coverage-badge.mjs coverage/lcov.info coverage/report` (génère `badges/coverage.svg` et `index.html` sans service tiers)
    - `npx playwright install --with-deps --only-shell chromium`
    - `npm run test:e2e`
-   - En cas d'échec, publie l'artefact `playwright-report/` pendant 7 jours.
-3. **Job `deploy-pages`** (`needs: test-and-verify`, uniquement si `test-and-verify` réussit sur `push` vers `main`) :
-   - Empaquette uniquement le dossier `src/` (`actions/upload-pages-artifact@v5`) et le déploie sur GitHub Pages.
+   - Publie l'artefact `coverage-report` et, en cas d'échec, `playwright-report/`.
+3. **Job `publish-coverage-badge`** (`needs: test-and-verify`, hors `pull_request`) :
+   - Publie `coverage/report` sur la branche `gh-pages` (`JamesIves/github-pages-deploy-action@v4`) pour le badge `raw=true` du `README.md`.
+4. **Job `deploy-pages`** (`needs: test-and-verify`) :
+   - Empaquette `src/` + le rapport de couverture dans `_site/` et déploie sur GitHub Pages.
 
 ## Liste de contrôle avant push (`main`)
 1. Vérifier que le workspace est propre et que `package-lock.json` est à jour si `package.json` a changé (`npm ci`).

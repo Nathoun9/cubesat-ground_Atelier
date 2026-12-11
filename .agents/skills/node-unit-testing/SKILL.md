@@ -16,6 +16,10 @@ Ce projet utilise exclusivement le runner natif Node.js (`node:test` et `node:as
   ```bash
   npm run test:unit
   ```
+- Exécuter les tests unitaires avec mesure de couverture LCOV sur `src/` :
+  ```bash
+  npm run test:coverage
+  ```
 - Filtrer par nom de test (boucle TDD rapide) :
   ```bash
   node --test --test-name-pattern="trame v2" tests/unit/telemetry.test.js

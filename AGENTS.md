@@ -12,6 +12,7 @@
 - `npm ci` : installer les dépendances à l'identique du `package-lock.json`.
 - `npm start` : démarrer l'application en local (`http://127.0.0.1:4173`).
 - `npm run test:unit` : exécuter les tests unitaires (`node --test tests/unit/*.test.js`).
+- `npm run test:coverage` : exécuter les tests unitaires avec mesure de couverture LCOV (`coverage/lcov.info`).
 - `npm run test:e2e` : exécuter les tests Playwright (`playwright test`).
 - `npm test` : enchaîner `test:unit` puis `test:e2e` (porte d'entrée avant tout push).
 

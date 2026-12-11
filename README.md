@@ -1,5 +1,7 @@
 # Station Sol CubeSat 3U - MVP (Atelier DevOps)
 
+[![Couverture des tests](https://github.com/Nathoun9/cubesat-ground_Atelier/raw/gh-pages/badges/coverage.svg?raw=true)](https://nathoun9.github.io/cubesat-ground_Atelier/coverage/)
+
 Application web statique (Vanilla JS, ES Modules) simulant l'interface de réception, de décodage et d'archivage de télémétrie de la station sol du projet CubeSat 3U.
 
 Ce dépôt sert de base à un atelier :
@@ -57,6 +59,7 @@ Une alerte (`alert: true`) est déclenchée lorsque la batterie est inférieure 
 | Commande | Rôle | Outil |
 | :--- | :--- | :--- |
 | `npm run test:unit` | Exécute les tests unitaires sur le parseur et les fenêtres de passage | `node --test`[cite: 12] |
+| `npm run test:coverage` | Exécute les tests unitaires avec mesure de couverture LCOV sur `src/` | `node --test --experimental-test-coverage` |
 | `npm run test:e2e` | Exécute les tests fonctionnels dans un navigateur headless | Playwright[cite: 14] |
 | `npm test` | Enchaîne les tests unitaires puis les tests fonctionnels | `node --test` + Playwright[cite: 12, 14] |
 
@@ -66,12 +69,15 @@ Le workflow `.github/workflows/ci-cd.yml` est déclenché automatiquement à cha
 
 1. **Intégration & Vérification (`test-and-verify`) :**
    * Récupération des sources et installation des dépendances (`npm ci`).
-   * Exécution des tests unitaires (`npm run test:unit`).
+   * Exécution des tests unitaires avec mesure de couverture (`npm run test:coverage`) et génération locale du badge SVG (`coverage/report/badges/coverage.svg`) et du rapport HTML (`coverage/report/index.html`) via `.github/scripts/generate-coverage-badge.mjs`.
    * Exécution des tests fonctionnels (`npm run test:e2e`).
-   * *Si un test échoue, le job s'arrête et bloque l'étape de déploiement.*
-2. **Déploiement continu (`deploy-pages`) :**
-   * Exécuté uniquement sur `push` vers `main` après réussite de `test-and-verify`.
-   * Publie le contenu de `src/` sur **GitHub Pages**.
+   * *Si un test échoue, le job s'arrête et bloque les étapes de publication.*
+2. **Publication du badge de couverture (`publish-coverage-badge`) :**
+   * Exécuté hors pull request après réussite de `test-and-verify`.
+   * Publie le badge SVG et le rapport de couverture sur la branche dédiée `gh-pages` (sans polluer l'historique de `main` et sans service tiers).
+3. **Déploiement continu (`deploy-pages`) :**
+   * Exécuté après réussite de `test-and-verify`.
+   * Publie le contenu de `src/` et le rapport de couverture (`/coverage/`) sur **GitHub Pages**.
 
 ### Correspondance avec les environnements du cours
 
